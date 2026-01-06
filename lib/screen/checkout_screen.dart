@@ -29,6 +29,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   TextEditingController _address = TextEditingController();
   TextEditingController _phone = TextEditingController();
   double deliveryFee = 2.50;
+  double get subtotal {
+    return widget.items.fold(0, (sum, item) => sum + (item.price * item.quantity));
+  }
+  double get finalTotal => subtotal + deliveryFee;
+
   @override
   void initState() {
     super.initState();
@@ -52,7 +57,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       String orderId = await _orderService.placeOrder(
         widget.user.uid,
         widget.items,
-        widget.totalBill,
+        finalTotal,
         _address.text,
         _phone.text,
       );
@@ -154,8 +159,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ),
               ),
             ),
-
             SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Subtotal', style: GoogleFonts.nunito(fontSize: 20, fontWeight: FontWeight.bold),),
+                Text('\$${subtotal.toStringAsFixed(2)}', style: GoogleFonts.nunito(fontSize: 20, fontWeight: FontWeight.bold))
+              ],
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -181,7 +192,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   ),
                 ),
                 Text(
-                  '\$${widget.totalBill.toStringAsFixed(2)}',
+                  '\$${finalTotal.toStringAsFixed(2)}',
                   style: GoogleFonts.nunito(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,

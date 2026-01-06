@@ -57,7 +57,8 @@ class _HomeTabState extends State<HomeTab> {
       if (mounted) {
         ScaffoldMessenger.maybeOf(context)?.showSnackBar(
           SnackBar(
-            content: Text('${food.name} added to cart!'),
+            content: Text("Added ${food.name} to cart!"),
+
             backgroundColor: Colors.green,
             duration: Duration(seconds: 1),
           ),

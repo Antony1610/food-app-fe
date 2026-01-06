@@ -8,7 +8,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 class MainScreen extends StatefulWidget {
   final UserModel? user;
-  const MainScreen({super.key, required this.user});
+  final int initialIndex;
+  const MainScreen({super.key, required this.user, this.initialIndex = 0});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -18,6 +19,7 @@ class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
   void initState() {
     super.initState();
+    _currentIndex = widget.initialIndex;
   }
 
   void _onTap(int index) {

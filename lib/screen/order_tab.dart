@@ -32,16 +32,7 @@ class _OrderTabState extends State<OrderTab> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('My Order', style: GoogleFonts.nunito(fontSize: 30)),
-                CircleAvatar(
-                  radius: 16,
-                  backgroundColor: Colors.pink,
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                    child: Icon(Icons.close, color: Colors.white, size: 18),
-                  ),
-                ),
+
               ],
             ),
             SizedBox(height: 20),
@@ -206,7 +197,7 @@ class _OrderTabState extends State<OrderTab> {
               ),
               OutlinedButton(
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => OrderDetail()));
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => OrderDetail(order: order)));
                 },
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: Colors.pinkAccent),

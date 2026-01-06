@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:food_app/model/user.dart';
-import 'package:food_app/screen/order_tab.dart';
+import 'package:food_app/screen/main_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class OrderSuccessScreen extends StatefulWidget {
   final UserModel user;
   final String orderId;
-  const OrderSuccessScreen({super.key, required this.user ,required this.orderId});
+  const OrderSuccessScreen({
+    super.key,
+    required this.user,
+    required this.orderId,
+  });
 
   @override
   State<OrderSuccessScreen> createState() => _OrderSuccessScreenState();
@@ -24,7 +28,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _buildSuccessIcon(),
-              
+
               SizedBox(height: 30),
               Text(
                 "Order Placed!",
@@ -45,7 +49,7 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                   height: 1.5,
                 ),
               ),
-              
+
               SizedBox(height: 20),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -56,10 +60,16 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text("Order ID: ", style: GoogleFonts.nunito(color: Colors.grey[600])),
                     Text(
-                      widget.orderId, 
-                      style: GoogleFonts.nunito(fontWeight: FontWeight.bold, color: Colors.black)
+                      "Order ID: ",
+                      style: GoogleFonts.nunito(color: Colors.grey[600]),
+                    ),
+                    Text(
+                      widget.orderId,
+                      style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
                     ),
                   ],
                 ),
@@ -84,28 +94,35 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                   child: Text(
                     "Back to Home",
                     style: GoogleFonts.nunito(
-                      fontSize: 18, 
-                      fontWeight: FontWeight.bold, 
-                      color: Colors.white
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
                     ),
                   ),
                 ),
               ),
-              
+
               SizedBox(height: 15),
               TextButton(
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => OrderTab(user: widget.user,)));
-                }, 
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          MainScreen(user: widget.user, initialIndex: 2),
+                    ),
+                    (route) => false,
+                  );
+                },
                 child: Text(
                   "Track My Order",
                   style: GoogleFonts.nunito(
-                    fontSize: 16, 
-                    fontWeight: FontWeight.bold, 
-                    color: Colors.grey[600]
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey[600],
                   ),
-                )
-              )
+                ),
+              ),
             ],
           ),
         ),
@@ -133,8 +150,8 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen> {
                 color: Colors.green.withOpacity(0.4),
                 blurRadius: 20,
                 offset: Offset(0, 10),
-              )
-            ]
+              ),
+            ],
           ),
           child: Icon(Icons.check, size: 50, color: Colors.white),
         ),

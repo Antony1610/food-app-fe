@@ -27,7 +27,7 @@ class _FoodDetailState extends State<FoodDetail> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("Đã thêm ${widget.food.name} vào giỏ!"),
+            content: Text("Added ${widget.food.name} to cart!"),
             backgroundColor: Colors.green,
           ),
         );
