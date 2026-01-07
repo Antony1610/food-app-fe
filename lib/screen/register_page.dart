@@ -19,7 +19,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final phone = TextEditingController();
   final birthDate = TextEditingController();
   final password = TextEditingController();
-
+  final confirmPasword = TextEditingController();
   final city = TextEditingController();
   final district = TextEditingController();
   final ward = TextEditingController();
@@ -27,6 +27,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final country = TextEditingController(text: "Viet Nam");
 
   bool _isPasswordVisible = false;
+  bool _isConfirmPasswordVisible = false;
   bool isLoading = false;
   String errorMessage = '';
 
@@ -204,7 +205,35 @@ class _RegisterPageState extends State<RegisterPage> {
                         },
                       ),
                       SizedBox(height: 10),
-
+                      TextFormField(
+                        controller: confirmPasword,
+                        obscureText: !_isConfirmPasswordVisible,
+                        decoration: InputDecoration(
+                          labelText: 'Confirm Password',
+                          border: OutlineInputBorder(),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _isConfirmPasswordVisible
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _isConfirmPasswordVisible =
+                                    !_isConfirmPasswordVisible;
+                              });
+                            },
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value!.isEmpty) return 'Confirm your password';
+                          if (value != password.text) {
+                            return 'Passwords do not match';
+                          }
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: 10,),
                       TextFormField(
                         controller: birthDate,
                         decoration: InputDecoration(
